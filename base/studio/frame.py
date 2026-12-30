@@ -20,7 +20,7 @@ class Frame:
         """closed shape -> mask 0..1. soft = lost edge, rag = dry-brush edge. inside = clip to another mask"""
         q = curve(pts) if smooth else np.asarray(pts, float); m = np.zeros((s.H, s.W), np.uint8); cv2.fillPoly(m, [np.round(q*s.k*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(np.float32)/255
         if soft: m = cv2.GaussianBlur(m, (0, 0), soft*s.k)
-        if rag: b = cv2.GaussianBlur(m, (0, 0), rag*s.k); m = np.clip((b-.5+s.noise(rag*2.2, 2)*.16)*rag*s.k*1.2+.5, 0, 1)
+        if rag: b = cv2.GaussianBlur(m, (0, 0), rag*s.k); m = np.clip((b-.5+s.noise(rag*2.2, 2)*.16)*max(rag*s.k*1.2, 3)+.5, 0, 1)
         return m if inside is None else m*inside
     def field(s, guides, spread=1.6):
         """colour at a few places [(x, y, (r,g,b)), ...] -> colour everywhere, like mixing on the picture itself"""
