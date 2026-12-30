@@ -1,76 +1,89 @@
 ---
 name: painted-scene
-description: Make a still image in a painted cinematic style, starting from the bear-and-salmon base - real 3D scene, layered anatomy, low backlight, then a brush-stroke paint pass. Use when the user asks for a new image, scene, illustration or animal/character picture in this look, or says "painted scene", "like the bear and the salmon" or "same art style". Stills only; not for video, logos, diagrams or UI.
+description: Make a still image in a painted cinematic style. Subjects are sculpted quickly in code for true form, light, scale and any camera angle, then the frame itself is painted stroke by stroke into a PNG. Use when the user asks for a new image, scene, illustration, portrait or animal picture in this look, wants the same subject from another angle, wants a film frame studied, or says "painted scene", "like the bear and the salmon" or "same art style". Stills only; not for video, logos, diagrams or UI.
 ---
 
 # Painted scene
 
-One look, one method, one working base. Every new image starts from the bear-and-salmon code in `base/`, not from a new idea of how to make images.
+**Sculpt to know, paint to show.** A fast sculpt gives what is hard to paint by guesswork: form, light, scale, perspective. The painter gives what 3D does badly: skin, hair, eyes, touch. The sculpt is never seen in the picture.
 
-**Before anything else, open the files in `look/`:**
-1. `bear_and_salmon.png` - the reference result, for composition, light and paint. This is the minimum quality.
-2. `layers.png` - what building in layers looks like.
-3. `style.*` - optional: the user's own style image, if they added one.
+**Before anything else, open the files in `look/`**, then run the example:
+```bash
+cp -r ~/.claude/skills/painted-scene/base/. . && bash run.sh make studio/whale.py whale.png
+```
+
+## Pick the route
+
+| The picture needs | Route |
+|---|---|
+| Several angles, exact scale, big perspective, or later animation | **Mixed** (default): `clay` -> `bridge` -> `frame` |
+| One picture from one side, or a study of a frame | **Painted only**: `frame`. Closest touch, but a new angle means starting again |
+| Glass, clear water, real wood or stone up close | **Rendered base**: `stage` + `textures` (Poly Haven), then paint over it |
+
+Combine them in one picture: a mixed subject on a painted sky is normal.
+
+Measured on one film face (raw likeness): painted only 85%, mixed 70%, but the mixed one also gave two new angles in 3 seconds each. A fully rendered 3D scene from the same film stopped at 73%.
 
 ## Hard rules (each one comes from a failed image)
 
-- **3D, rendered, then painted.** A flat 2D drawing has no depth.
-- **Photos are for study only.** Never put photo pixels, textures, segmented masks or traced outlines in the image. Look, measure proportions, understand, close the photo, build it your own way. No file in the image pipeline may open a photo.
-- **"Outline" means analyse the shape**, imperfections included. Do not trace it.
-- **Research first.** Real anatomy, size, behaviour, for each subject. Then check the sizes against each other in metres.
-- **Not fur on a skeleton.** Bones, then muscles, then fat and skin, then coat. The inner layers are guides: spend little time on them and never show them.
-- **No simple geometry.** No ball nose, no circle eyes, no lips without an edge. Nothing perfectly round, straight, evenly spaced or mirrored.
-- **Same level of detail on every subject.** The bear's weak point: it looks smooth beside the salmon.
-- **Water, ground and air belong to the scene.** One continuous surface with ripples, splashes and reflections around the subject; never a strip in front of it.
-- **Camera focus.** One focus distance; what is nearer or farther goes softer.
-- **New scene each time**, unless the user asks to redo one. Keep the look, change the subject.
+- **One mass, like clay.** Start from a single continuous form, then add and carve. Never assemble balls and tubes and smooth the joins; it always looks glued.
+- **Faces are one skin** stretched through about 75 measured landmarks (`skin`), with lids, lips and nostrils drawn on it.
+- **Bones and muscles are guides.** They decide where edges are hard (bone near the surface) or soft (fat, muscle). Spend little time there and never show them.
+- **Real sizes, in metres.** Run `scale_check`. A whale was once drawn hardly bigger than a rowing boat because it stood far behind it. A giant needs something small at the same distance.
+- **No circles.** Eyes, nostrils and mouths are uneven curves, cut by lids and lips.
+- **Never copy and call it painting.** Strokes that take their colour from a source picture reach 99%, but only because the source is there; nothing new can be made that way. Say which one you did.
+- **Subjects are studied, never pasted or traced.** Real photo *materials* (wood, stone, cloth) are welcome, from free libraries, with credit.
+- **Same level of detail on every subject.** Water, ground and air belong to the scene.
+- **New scene each time**, unless asked to redo one.
 
 ## The look
 
-- Near-black warm brown background, broken by thin slits or one burst of light.
-- Low sun behind the subjects: cream-white rims on hair, fur, feathers, water.
-- Sides facing us in warm orange-brown shadow, still readable. Light bounces: nearby colours show up in shadows and in water.
-- One cool colour area (teal water, a blue bird, denim) against the warm rest.
-- Two subjects facing or moving towards each other across a dark gap.
-- Foreground, middle and background at clearly different distances.
-- Flat, hard-edged patches of paint, with fine strokes kept in hair, feathers and spray. A few flecks of dust.
+- Near-black warm background, broken by thin slits or one burst of light.
+- Low sun behind the subjects: cream rims on hair, fur, feathers, water.
+- Sides facing us in warm orange-brown shadow, still readable, with nearby colours bouncing in.
+- One cool colour area against the warm rest.
+- Subjects facing each other across a dark gap; foreground, middle and background clearly apart.
+- Flat, hard-edged patches, with fine strokes only in hair, feathers and spray. A few flecks of dust.
+- Film camera habits: held at the subjects' eye height, still, one clear idea per frame.
 
 ## Steps
 
-**1. Set up.** Copy the base into the working folder and prove it runs:
+**1. Study.** Look up each subject and write a short sheet:
+   - *Form:* front and side outline, with one ruler (head length, eye width).
+   - *Fat, muscle, bone:* what is soft, what is hard.
+   - *Light:* matt, wet, or thin enough to glow. How colour shifts in shadow.
+   - *Coat:* direction, length and thickness at 15 to 20 places.
+   - *Markings:* what tells this animal from a similar one. A plain brown wolf reads as a bear.
+
+**2. Stage.** Lens, distances, sizes, sun. Plan three values: dark, middle, light.
+
+**3. Sculpt, big to small.** Main mass from the front and side outlines, then secondary masses, then carving. Pose last. Check with `sheet` from every side after each change; it takes about a second. Compare front and side with the study before going on. Stop when the form is right: fine detail belongs to the painter.
+
+**4. Bridge.** `Guide(frame, cam, parts, sun=...)`, then:
+   - `under()` lays flat colour planes from the form and light.
+   - `strands()` paints hair and fur with real overlap and rim light.
+   - `line()` and `shape()` draw features fixed to the body (lids, lips, grooves, markings), so they turn with it.
+   - `learn()`: paint the colours you want in one view, push them back onto the model, and every other angle has them.
+
+**5. Paint the frame.** Background first, soft. Then the bridge layers. Then by hand: broad strokes along the form, `glaze()` to group values, eyes and mouth, rim accents, spray and dust last.
+   - *Eye:* almond with a low inner corner, iris cut by the upper lid, lid shadow on the ball, one or two catch-lights, lashes in uneven clumps. No hair across it.
+   - *Nose:* top, side and lit underside planes, soft crease at the wing.
+   - *Mouth:* dark inside, upper lip darker, corners tucked in, teeth never pure white.
+   - *Skin:* hue changes by area, freckles in clusters.
+   - *Hair:* a mass with gaps first, locks next, single hairs last.
+   - *Water:* marks shrink towards the horizon, light path under the sun, broken reflections, foam in front of whatever stands in it.
+
+**6. Learn from frames.** Put a grid over one, find the camera with `solve_camera`, rebuild it, and score it:
 ```bash
-cp -r ~/.claude/skills/painted-scene/base/. . && bash run.sh draft bear_check
+bash run.sh score target.png mine.png unrelated1.png unrelated2.png
 ```
-Compare `bear_check.png` with `look/bear_and_salmon.png`. If it does not match, fix that first.
+Give both numbers. *Raw* flatters, because dark pictures look alike. *Calibrated* is 0 for an unrelated frame and 100 for the same one. Fix the lowest line first. Studies of someone else's film stay private.
 
-**2. Research.** Anatomy, true size and behaviour of each subject, plus close-up photos. Note placement first (what sits where, using eye spacing or head length as the ruler), then how each feature is made.
+**7. Check and deliver.** Zoom into faces, edges and where things meet the ground or water. Right sizes, nothing glued, nothing flat, no circles? Deliver one image with a short, honest note on what is still weak.
 
-**3. Stage it.** Decide in metres: camera, focus distance, foreground, middle, background, sun direction, the dark gap. Say the scene to the user in one or two lines, then go on; do not wait.
+## Working fast
 
-**4. Build each subject** as its own module, the way `bear.py` is built. Study it alone in front, side and close-up views before it goes in the scene. For the face, work feature by feature:
-   - *Eyes:* wet globe set in a socket, cut by the upper lid, dark uneven rim, inner corner, catch-light, looking at something.
-   - *Nose:* planes and wings, nostrils that go inwards, groove down to the lip, skin texture.
-   - *Mouth:* where each lip starts and ends, overhang, dark gap, chin set behind.
-   - *Ears:* thickness, hollow, hairs crossing it.
-   - *Coat:* direction, length and colour change by body part; clumps, not an even carpet. Patterns swell, fork and break.
-
-**5. Compare with the study photos**, side by side, feature by feature, zoomed in. Fix the worst thing, repeat. Aim as near to 100% as you can; 80% is not a stopping point. Give honest scores, and only for what was really compared.
-
-**6. Place, light, render.** Draft small, fix, then final.
-
-**7. Paint** (included in `run.sh`). Then zoom into faces: if fur or feathers went smooth, first render larger (`SIZE="1920 1080"`), bring the subject closer and give its near side more bounce light, because small, dim fur has no detail left to paint. `KEEP=1` also protects strokes, but on the bear its effect was small.
-
-**8. Final check** against the reference look:
-```bash
-bash run.sh compare my_image.png
-```
-Look at the sheet and answer: same family? same light? same paint? every subject equally detailed? any ball, circle or strip? If one answer is bad, fix it before showing.
-
-**9. Deliver one image** with a short, honest note on what is still weak.
-
-## Working style
-
-- Keep it quick: small drafts, views rendered in parallel, no endless loops, one good image at the end.
-- If the user rejects something, find the rule behind it and add it to the hard rules above.
-
-`base/README.md` explains which file does what and what to change for a new scene.
+- A view takes 3 to 6 seconds, so look, fix the worst thing, repeat. Never spend minutes on one try.
+- No Blender while sculpting or painting. Run independent pictures at the same time.
+- Solve instead of guessing: camera from landmarks, pigment from wanted colour and light.
+- If the user rejects something, find the rule behind it and add it above.
