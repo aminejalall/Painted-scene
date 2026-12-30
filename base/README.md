@@ -1,4 +1,20 @@
-# The base
+# Base
+
+## studio/ - sculpt, bridge, paint (start here)
+
+| File | What it does |
+|---|---|
+| `clay.py` | Sculpt in metres: `rails`/`loft` for the main mass, `stroke` to add or carve, `skin` for faces (one sheet through measured landmarks). `sheet` shows every side at once |
+| `coat.py` | Hair, fur, feathers and colour guides on a sculpt. `comb` lays long hair along a head |
+| `bridge.py` | `Guide` turns a sculpt and a camera into light, colour planes, strands and features for the painter. `learn` pushes painted colours back onto the model |
+| `frame.py` | The painter: shapes, colour planes, strokes, fur and lines straight into a PNG |
+| `score.py` | Likeness to a target, and `scale_check` for sizes |
+| `textures.py`, `stage.py` | Optional: real CC0 materials from Poly Haven, and a Blender render to paint over |
+| `paint.py` | Repaints an existing render with strokes |
+| `whale.py` | Example, mixed method: `bash run.sh make studio/whale.py out.png` |
+| `wolf.py` | Example, painted only: `bash run.sh make studio/wolf.py out.png` |
+
+## leap/ - the first 3D bear, rendered in Blender
 
 Run everything from the folder that contains `leap/`, `finish.py` and `run.sh`.
 
