@@ -10,11 +10,11 @@ No image generator and no stock photos. A quick 3D sculpt works out the form, li
 
 | | |
 |---|---|
-| ![A humpback whale leaping beside a rowing boat](docs/whale_and_boat.jpg) **The Breach.** Sculpted, then painted | ![A wolf face to face with a wren](docs/wolf_and_wren.jpg) **The Visitor.** Painted only |
+| ![A humpback whale leaping beside a rowing boat](docs/whale_and_boat.jpg) **The Breach.** Sculpted, then painted | ![A humpback whale leaping beside a small rowing boat, first version](docs/whale_first.jpg) **The Breach, first version.** Older 3D method |
 | ![A brown bear and a salmon](docs/bear_and_salmon.jpg) **The Chase.** The first 3D scene | ![A wolf bursting through snow at a raven taking off](docs/wolf_and_raven.jpg) **The Theft.** Older 3D method |
 | ![An elephant reaching its trunk towards a white egret](docs/elephant_and_egret.jpg) **Old Friends.** Older 3D method | |
 
-You can make the first three yourself: their code is in `base/`. The code for the other two is not in the repo.
+You can make the new *Breach* and *The Chase* yourself: their code is in `base/`. The code for the other three is not in the repo.
 
 ## The look
 
@@ -82,7 +82,7 @@ To aim for your own style, add an image named `style.png` (or `.jpg`, `.webp`) t
 | Path | What it is |
 |---|---|
 | `SKILL.md` | The method and rules Claude follows |
-| `base/studio/` | The sculpting, bridge and painting tools, with two examples |
+| `base/studio/` | The sculpting, bridge and painting tools, with the whale as example |
 | `base/leap/` | The 3D bear and salmon scene |
 | `base/README.md` | What each file does and what to change for a new scene |
 | `look/` | Reference images Claude opens first |

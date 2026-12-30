@@ -12,7 +12,6 @@
 | `textures.py`, `stage.py` | Optional: real CC0 materials from Poly Haven, and a Blender render to paint over |
 | `paint.py` | Repaints an existing render with strokes |
 | `whale.py` | Example, mixed method: `bash run.sh make studio/whale.py out.png` |
-| `wolf.py` | Example, painted only: `bash run.sh make studio/wolf.py out.png` |
 
 ## leap/ - the first 3D bear, rendered in Blender
 
